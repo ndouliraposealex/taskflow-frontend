@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Satoshi', system-ui, sans-serif;
+    background-color: #02020c;
+    color: #f0f0f5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Clash Display', system-ui, sans-serif;
+    font-weight: 600;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0d0d30;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a7a;
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d9ff57;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(13, 13, 48, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .neon-border {
+    border: 1px solid rgba(217, 255, 87, 0.3);
+    box-shadow: 0 0 20px rgba(217, 255, 87, 0.1), inset 0 0 20px rgba(217, 255, 87, 0.02);
+  }
+
+  .btn-primary {
+    @apply bg-lime-200 text-ink-900 font-display font-semibold px-6 py-3 rounded-xl 
+           hover:bg-lime-100 active:scale-95 transition-all duration-200 
+           focus:outline-none focus:ring-2 focus:ring-lime-200/50;
+  }
+
+  .btn-secondary {
+    @apply glass-light text-ink-100 font-body px-6 py-3 rounded-xl 
+           hover:bg-white/10 active:scale-95 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-white/20;
+  }
+
+  .btn-ghost {
+    @apply text-ink-300 font-body px-4 py-2 rounded-lg
+           hover:text-white hover:bg-white/5 active:scale-95 transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3
+           text-white placeholder-ink-400 font-body text-sm
+           focus:outline-none focus:border-lime-200/50 focus:ring-1 focus:ring-lime-200/20
+           transition-all duration-200;
+  }
+
+  .card {
+    @apply glass rounded-2xl p-5;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-body font-medium;
+  }
+
+  .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+  .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+  .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+  .stagger-4 { animation-delay: 0.4s; opacity: 0; }
+  .stagger-5 { animation-delay: 0.5s; opacity: 0; }
+  .stagger-6 { animation-delay: 0.6s; opacity: 0; }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #d9ff57 0%, #a8e600 50%, #d9ff57 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-white {
+    background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .noise {
+    position: relative;
+  }
+
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 0;
+  }
+}
