@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
-import { User, AuthState } from '../types'
+import {  AuthState } from '../types'
 import { authApi } from '../api/auth'
 import { getToken, setToken, ApiError } from '../api/client'
 
