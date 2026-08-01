@@ -1,7 +1,7 @@
 // Client HTTP centralisé pour consommer l'API REST TaskFlow (NestJS).
 // Toutes les requêtes passent par ici : ajout automatique du token JWT,
 // gestion uniforme des erreurs renvoyées par le backend.
-
+// Timeout par defaut cote navigateur: aucune requete ne doit rester bloquee indefiniment
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api'
 const TOKEN_KEY = 'taskflow_token'
 
